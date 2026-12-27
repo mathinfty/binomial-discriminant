@@ -1,0 +1,23 @@
+{
+  "export_file_path": "hh.ndjson",
+  "use_stdin": false,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_declars": [
+    "Sokal.conjecture_one",
+    "Sokal.positive_integral",
+    "Sokal.discr_eq_D",
+    "Sokal.red_step",
+    "Sokal.ordered_pairs",
+    "Sokal.odd",
+    "Sokal.exact_content"
+  ],
+  "pp_to_stdout": true,
+  "print_success_message": true
+}

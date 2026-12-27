@@ -1,0 +1,166 @@
+Verification of sokal
+Local run, 2026-12-27 UTC
+
+The repository's verify.sh was run with prebuilt upstream dependencies,
+a fresh directory for all new modules, one thread, warnings treated as
+errors, and both optional replay stages enabled.
+
+SKIP_UPSTREAM=1 LEAN4LEAN_DIR="$PWD/lean4lean" EXPORT=1 \
+  bash verify.sh "$PWD/ffc"
+
+Lean4Lean source d0d21c1f65677ea6b6cbf302e3c5f4b5d55c1436
+The pinned upstream version, axiom reports and selected
+replay messages follow. Temporary paths and per-declaration replay traces
+are omitted. Export hashes identify this run and need not be reproducible
+across builds. Counts include all transitive dependencies of the exports.
+
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+9f656c268b0ceab4fbb4bf4d161a52be3ca5363c619081c9f6bbab76a2f68d6c  Balanced.lean
+f9bb818c499d46437e64180608bb81a6b8131ba3cae94c964c58d8288129321a  Telescope.lean
+096970ba7ba3bf45d3fcc262273b59a7c3d7899ae04743fb900d96e505715c20  Columns.lean
+8f6243cdc23dc33efbf30039908bc24a94286bc725b3b00de8f08282d95766d4  AlternatingColumns.lean
+984c03e5595cf15284c1052c30bad659a2b33bccf52f1d02c197b187bb7166b8  Positive.lean
+787bf22fb07c124163703359bba63dc952ab7de764cf36b86d619950cb54b325  Corners.lean
+64bc494814fc811879f5c569196e251168123b917a4c53218f4ff102506a139b  Odd.lean
+9186f46a1adb8ce822d4b394e146ee9687acb31b52038424dc18249abe99eec7  Pairs.lean
+c604fc48dfb23716b44460b39406797e40646439424a289ccb172baa44852f48  TwoTerms.lean
+e14bd4194736bf122245275ee7b92ab1feab03deea35c90f3f98344b81a28b5c  Extreme.lean
+92a2fa8c8d7f6ba155efce0d4a205012da7a070af07b86354805865c390849dd  Branches.lean
+a3f3175374611a1baeff6a544ba5e1b918cb41fb3809a4c4e2da30157531091c  Correction.lean
+a0e5976b15ac9bafc614ae2910def8b4894936b548bf8a8dca2793005348d14e  Homogeneous.lean
+5f9e1cf6681557463421d9902888877be4055f99cc94d460d57260b8bd57799e  Weights.lean
+e1387aff1b9c56a5f0c25db22956829acdac0bac16583eb0084154f87762b3c8  Extrema.lean
+11e42c10d2f69716feadbade8ea34f834973cf27bb156a7f177f1e7b6e2435ca  Bounds.lean
+799bc709bf56a48d01e688e406e7c1982a6016e3563e343e7dd6fbfee415c680  Reduced.lean
+9dda373141e310cb0ac8c583777b65e2556f7acf80e0bc13aace141ef18efc99  Intervals.lean
+35ca287124af87278860748791069effcfc2ac562dad6471f7e0b94d47975b8c  Certificate.lean
+08d2b8b1a7b15049a263a9139558e581e95949de7d9a16aca78f2d85ad454f38  Small1.lean
+8f12a5fa33884c54a6350f49b7f649ad60073c36aa2109bc7350cf1ec6151e40  Small2.lean
+55afe3118395614f289f32875c978c09b059c2b5f340f2818cc3588ab4938f2e  Small3.lean
+a937ab0559b42cdb3e1430dedbda31db57dc0bad428dca12c41303edd3773292  Small4.lean
+c849d6d0eb6ca3e45c65f2115b6cddc81c69da2a42d58194ada042840a146132  Binomial.lean
+8b44e0fa171ed50427b935aa2b96e1d738cc15369111bf167c76428a607e115a  Shuffle.lean
+0c0bc981b0707961f943aa96626d4f23c42f1539dfd61d77ccbe8d0223fb1c30  Sylvester.lean
+185727b752a12429370d4155476ad80b10b57e35ee2d6086627d9fc7066dd507  SokalProof.lean
+Clean elaboration complete.
+
+replaying Balanced
+replaying Telescope
+replaying Columns
+replaying AlternatingColumns
+replaying Positive
+replaying Corners
+replaying Odd
+replaying Pairs
+replaying TwoTerms
+replaying Extreme
+replaying Branches
+replaying Correction
+replaying Homogeneous
+replaying Weights
+replaying Extrema
+replaying Bounds
+replaying Reduced
+replaying Intervals
+replaying Certificate
+replaying Small1
+replaying Small2
+replaying Small3
+replaying Small4
+replaying Binomial
+replaying Shuffle
+replaying Sylvester
+replaying SokalProof
+acbcb1573597b5b14adcd1c61ac77f7e58dde750de5a684768b426260f1509fb  lean4lean (executable)
+replaying Balanced
+checked 44 declarations
+replaying Telescope
+checked 19 declarations
+replaying Columns
+checked 12 declarations
+replaying AlternatingColumns
+checked 30 declarations
+replaying Positive
+checked 34 declarations
+replaying Corners
+checked 19 declarations
+replaying Odd
+checked 8 declarations
+replaying Pairs
+checked 8 declarations
+replaying TwoTerms
+checked 12 declarations
+replaying Extreme
+checked 17 declarations
+replaying Branches
+checked 19 declarations
+replaying Correction
+checked 7 declarations
+replaying Homogeneous
+checked 23 declarations
+replaying Weights
+checked 29 declarations
+replaying Extrema
+checked 22 declarations
+replaying Bounds
+checked 9 declarations
+replaying Reduced
+checked 17 declarations
+replaying Intervals
+checked 9 declarations
+replaying Certificate
+checked 3 declarations
+replaying Small1
+checked 3 declarations
+replaying Small2
+checked 3 declarations
+replaying Small3
+checked 3 declarations
+replaying Small4
+checked 3 declarations
+replaying Binomial
+checked 16 declarations
+replaying Shuffle
+checked 43 declarations
+replaying Sylvester
+checked 14 declarations
+replaying SokalProof
+checked 10 declarations
+Sokal modules replayed by leanchecker and Lean4Lean.
+Exporting Sokal.conjecture_one Sokal.positive_integral Sokal.discr_eq_D Sokal.red_step Sokal.ordered_pairs Sokal.odd Sokal.exact_content
+ 1562529 81323138 hh.ndjson
+679c03bf55796266fe3a84f63868673ba828630ea165e8eeee91e64662e60530  hh.ndjson
+{"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9","version":"4.36.0"}}}
+Lean default kernel accepts the solution
+nanoda_bin 0.4.17
+axiom propext {a b : Prop} : Iff a b → Eq a b
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+Checked 13089 declarations with no errors
+Full proof closure accepted by both checkers.
+
+Additional exact-arithmetic tests
+Python 3.11.0
+d 1 coefficients 1 P(1) 1
+  array identity passed
+d 2 coefficients 2 P(1) 4
+  array identity passed
+d 3 coefficients 5 P(1) 108
+  array identity passed
+d 4 coefficients 11 P(1) 27648
+  array identity passed
+d 5 coefficients 21 P(1) 86400000
+  array identity passed
+d 6 coefficients 36 P(1) 4031078400000
+d 7 coefficients 57 P(1) 3319766398771200000
+d 8 coefficients 85 P(1) 55696437941726556979200000
+d 9 coefficients 121 P(1) 21577941222941856209168026828800000
+d 10 coefficients 166 P(1) 215779412229418562091680268288000000000000000
+d 11 coefficients 221 P(1) 61564384586635053951550731889313964883968000000000000000
+d 1 connected array graph 1 vertices 0 edges
+d 2 connected array graph 4 vertices 3 edges
+d 3 connected array graph 108 vertices 254 edges
+d 4 connected array graph 27648 vertices 134688 edges
+300 ordered-pair evaluations passed, including every
+cross-pair tie pattern through d=4. Four zero cases passed.

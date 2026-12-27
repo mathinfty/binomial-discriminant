@@ -1,0 +1,514 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=26mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Disc}{\operatorname{disc}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\NN}{\mathbb Z_{\ge0}}
+\newcommand{\pos}{\succeq}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cP}{\mathcal P}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title{\bfseries Positivity of the reduced binomial discriminant}
+\author{}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Sokal's conjecture that all coefficients of the reduced
+binomial discriminant are strictly positive. After division by
+$n^n$ they are still integers. A diagonal rescaling of a Sylvester
+matrix gives pairs of shifted powers of linear polynomials. We
+interpolate between consecutive powers by replacing one linear
+factor at a time. Two telescoping identities then lower the
+dimension of the determinant, extracting all the required factors
+of $1-q$ without introducing negative coefficients. Two parts
+of the expansion give a coefficientwise lower bound in terms
+of the preceding degree. A description by integer arrays gives
+a second proof of strict positivity, valid for independently
+chosen ordered column pairs.
+\end{abstract}
+
+\section{The binomial discriminant}
+
+For $n\ge0$ define $F_n$ and for $n\ge2$ define $J_n$ by
+\[
+ F_n(x,q)=\sum_{j=0}^n\binom nj q^{\binom j2} x^j,\qquad
+ J_n(q)=\frac{\Disc_x F_n(x,q)}
+       {q^{2\binom n3}(1-q)^{\binom n2}}.
+\]
+Set $J_0=J_1=1$ by convention. The discriminant includes the usual power $2n-2$ of the leading
+coefficient. Sokal \cite[slides 32--34]{Sokal} introduced the
+reduced binomial discriminant $J_n$, recorded its degree and
+special values, and conjectured strict positivity and strict
+log-concavity of its coefficients. He also posed questions on
+Hankel minors of the sequence. We prove his Conjecture~1.
+
+Write $d=n-1$, $M_d=\binom{d+1}2$, $K_d=\binom{d+1}3$ and
+$P_d=J_{d+1}/(d+1)^{d+1}$. The order $A\pos B$ means that
+$A-B$ has nonnegative coefficients.
+\begin{theorem}\label{th:main}
+For every $d\ge1$, $P_d$ is a monic polynomial of degree $K_d$
+with strictly positive integer coefficients in all degrees from
+$0$ through $K_d$. In particular, the positive greatest common divisor of the
+coefficients of $J_n$ is $n^n$. For $d\ge2$ one has
+\begin{equation}\label{eq:lower}
+                 P_d(q)\pos (1+q^{\binom d2})P_{d-1}(q).
+\end{equation}
+\end{theorem}
+
+For example $P_1=1$, $P_2=3+q$ and
+$P_3=(2+q)^2(9+2q+q^2)$. The coefficientwise inequality follows
+by keeping two parts of a first expansion, each of which still
+contains a determinant. We give a more general determinant
+result first. In Section~\ref{sec:array} we interpret the coefficients
+as counts, answering a further question in \cite[slide 33]{Sokal}.
+
+\section{An interpolation between powers}
+
+For $r\ge1$ and a nonnegative integer $s=ar+b$, $0\le b<r$, put
+\[
+    Q_{r,s}(x)=(1+q^a x)^{r-b}(1+q^{a+1}x)^b,\qquad Q_{0,0}=1.
+\]
+The leading coefficient is $q^s$. Define
+\[
+   c_r(s)=s-\lceil s/r\rceil,\qquad u_r(s)=s-\lfloor s/r\rfloor.
+\]
+Deleting a factor with largest exponent in $Q_{r,s}$ gives
+$Q_{r-1,c_r(s)}$. In particular both $c_1$ and $u_1$ vanish.
+Writing $a=\lfloor s/r\rfloor$, we have
+\begin{align}
+ Q_{r,s}-Q_{r,s+1}
+     &=(1-q)xq^a Q_{r-1,u_r(s)},\label{eq:forward}\\
+ Q_{r,s+1}-qQ_{r,s}
+     &=(1-q)Q_{r-1,u_r(s)}.\label{eq:back}
+\end{align}
+Indeed the two polynomials on the left in each case have all
+but one factor in common. The differing factors are $1+q^a x$
+and $1+q^{a+1}x$. This includes the step $b=r-1$.
+
+\begin{lemma}\label{lem:local}
+Let $r\ge1$, let $b,h,l$ be nonnegative integers and write
+$c=c_{r+1}(b)$. If $h\le c\le l$, then
+\begin{align}
+ Q_{r+1,b}-Q_{r,l}-x q^{b-h}Q_{r,h}
+  &=(1-q)x\sum_{s=h}^{l-1}q^{w(s)}Q_{r-1,u_r(s)},\label{eq:local}\\
+ w(s)&=\begin{cases} b-1-s & s<c,\\
+                       \lfloor s/r\rfloor & s\ge c.
+       \end{cases}\notag
+\end{align}
+Every new index in this sum satisfies
+\begin{equation}\label{eq:window}
+                    c_r(h)\le u_r(s)\le c_r(l).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We have $Q_{r+1,b}=(1+xq^{b-c})Q_{r,c}$. Thus the left side is
+\[
+   (Q_{r,c}-Q_{r,l})+xq^{b-c}(Q_{r,c}-q^{c-h}Q_{r,h}).
+\]
+Sum \eqref{eq:forward} from $c$ to $l-1$ in the first term.
+In the second, multiply \eqref{eq:back} by $q^{c-1-s}$ and sum
+from $h$ to $c-1$. Both weights in \eqref{eq:local} have
+nonnegative exponents. Finally $u_r$ is nondecreasing,
+$u_r(h)\ge c_r(h)$, and $u_r(l-1)=c_r(l)$ for $l>0$.
+\end{proof}
+
+Throughout the paper a determinant of $m$ polynomials of degree
+at most $m-1$ takes their coefficient vectors as columns, in
+the row order $1,x,\ldots,x^{m-1}$.
+
+\begin{proposition}\label{prop:odd}
+Let $r\ge1$ and take nonnegative integers $a_0,\ldots,a_r$ and
+$b_0,\ldots,b_{r-1}$ satisfying
+\begin{equation}\label{eq:inter}
+         a_{i+1}\le c_{r+1}(b_i)\le a_i\qquad(0\le i<r).
+\end{equation}
+Form the determinant $\cE_r(a,b)$ of the $2r+1$ columns
+\[
+ f_0,g_0,f_1,g_1,\ldots,g_{r-1},f_r,\qquad
+ f_i=x^iQ_{r,a_i},\quad g_i=x^iQ_{r+1,b_i}.
+\]
+Then $\cE_r(a,b)/(1-q)^{M_r}$ belongs to $\NN[q]$.
+\end{proposition}
+\begin{proof}
+Use $\cE_0=1$ for the single column $Q_{0,0}$. Replace each
+$g_i$ by
+\[
+              g_i-f_i-q^{b_i-a_{i+1}}f_{i+1}.
+\]
+Apply Lemma~\ref{lem:local} with $(b,h,l)=(b_i,a_{i+1},a_i)$.
+Multilinearity extracts $(1-q)^r$ and leaves a sum with monomial
+weights. In each term the new columns at the $g_i$ positions are
+\[
+       x^{i+1} Q_{r-1,a'_i},\qquad
+       a'_i=u_r(s_i),\qquad a_{i+1}\le s_i<a_i.
+\]
+An empty range makes the determinant zero. Only $f_0$ contributes
+to the constant row and only $f_r$ to row $2r$. Their entries
+are $1$ and $q^{a_r}$. Expanding at these two corners has positive
+sign. After deleting the two rows and columns and dividing the
+remaining polynomials by $x$, the new determinant is
+$\cE_{r-1}(a',b')$ with $b'_i=a_{i+1}$ for $0\le i<r-1$.
+Indeed \eqref{eq:window} gives
+\[
+           a'_{i+1}\le c_r(a_{i+1})\le a'_i .
+\]
+For $r=1$ the remaining index is $u_1(s_0)=0$.
+This proves the result by induction since $M_r=r+M_{r-1}$.
+\end{proof}
+
+\section{A determinant of even size}
+
+Write $D_d(t_0,\ldots,t_d)$ for the determinant of the $2d$
+columns, in the indicated order for $j=0,\ldots,d-1$,
+\begin{equation}\label{eq:D}
+         x^j(1+t_j x)^d,\qquad x^j(1+t_{j+1} x)^d .
+\end{equation}
+This determinant is homogeneous of degree $d^2$ in the $t_i$,
+since $\sum_{i=0}^{2d-1}i-2\sum_{j=0}^{d-1}j=d^2$.
+
+\begin{theorem}\label{th:even}
+For $d\ge1$ one may replace $(t_j,t_{j+1})$ in column pair $j$
+of \eqref{eq:D} by $(q^{m_j},q^{p_j})$ with nonnegative integer
+exponents satisfying
+\[
+                m_0\ge p_0\ge m_1\ge p_1\ge\cdots\ge m_{d-1}
+                   \ge p_{d-1}.
+\]
+The resulting determinant divided by $(1-q)^{M_d}$ belongs to
+$\NN[q]$. In particular this holds for $D_d(q^d,q^{d-1},\ldots,1)$.
+\end{theorem}
+\begin{proof}
+Subtract the first column of each pair from the second.
+By \eqref{eq:forward} the new second column is
+\begin{equation}\label{eq:start}
+ (1-q)x^{j+1}
+ \sum_{s=d p_j}^{d m_j-1}q^{\lfloor s/d\rfloor}
+                                   Q_{d-1,u_d(s)}.
+\end{equation}
+Expand by multilinearity, and then along the constant row.
+The first column at $j=0$ has entry one there and is the only
+one contributing. After division by $x$ the remaining columns
+give $\cE_{d-1}$ with
+\[
+ a_j=u_d(s_j)\ (0\le j<d),\qquad
+ b_j=d m_{j+1}\ (0\le j<d-1).
+\]
+The bounds $(d-1)p_j\le a_j\le(d-1)m_j$ imply
+\eqref{eq:inter} since $c_d(b_j)=(d-1)m_{j+1}$. Thus every
+term, separately, has the required positivity after division
+by $(1-q)^{d+M_{d-1}}$. For $d=1$ the remaining determinant
+is $\cE_0$.
+\end{proof}
+
+We specialize to
+\[
+            \cD_d=D_d(q^d,q^{d-1},\ldots,q,1),\qquad
+            R_d=\cD_d/(1-q)^{M_d}.
+\]
+
+\begin{lemma}\label{lem:sides}
+For $d\ge2$, with $e=\binom d2$,
+\[
+                 R_d\pos q^{2e}(1+q^e)R_{d-1}.
+\]
+\end{lemma}
+\begin{proof}
+Put $r=d-1$, $t_j=q^{d-j}$. Each sum in \eqref{eq:start} now
+has $d$ terms of the same scalar weight $t_{j+1}$. The choices
+of the polynomial of degree $r$ are exactly
+\[
+                  (1+t_j x)^{r-k}(1+t_{j+1} x)^k,
+                       \qquad 0\le k\le r .
+\]
+Here $k=r-(s\bmod d)$ in \eqref{eq:start}. The product of the
+scalar weights is $q^e$. Keep the two
+selections $k=0$ everywhere and $k=r$ everywhere.
+They are distinct and the other selections have nonnegative
+coefficients after normalization by the termwise
+argument in the proof of Theorem~\ref{th:even}.
+
+In the odd determinant the intervening columns are
+$g_i=x^i(1+t_{i+1}x)^d$. For the first selection
+$f_i=x^i(1+t_i x)^r$. Replace $g_i$ by
+$g_i-t_{i+1}f_{i+1}=x^i(1+t_{i+1}x)^r$. Expanding at the
+last row gives
+\[
+       t_r^r D_r(t_0,\ldots,t_r)
+              =q^{r+r^2}\cD_r=q^{2e}\cD_r.
+\]
+For the second selection $f_i=x^i(1+t_{i+1}x)^r$. Replace
+$g_i$ by $g_i-f_i=t_{i+1}x^{i+1}(1+t_{i+1}x)^r$.
+Expanding at the constant row and removing a factor $x$ in
+the remaining columns gives
+\[
+          \left(\prod_{i=1}^r t_i\right) D_r(t_1,\ldots,t_d)
+                     =q^e\cD_r .
+\]
+Multiplying by the common weight $q^e$ and dividing these odd
+determinants by $(1-q)^{M_r}$ proves the claim.
+\end{proof}
+
+\section{The Sylvester determinant}
+
+\begin{lemma}\label{lem:syl}
+For $n=d+1$,
+\begin{equation}\label{eq:syl}
+                  \Disc_x F_n(x,q)=n^n\cD_d .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Work over $\mathbb Q(q)$. With $A=F_d(x,q)$ and $C=F_d(qx,q)$
+we have
+\[
+             F_n=A+xC,\qquad F_n'=nC .
+\]
+The leading coefficients of $F_n$ and $C$ both equal $b=q^{M_d}$.
+By evaluating at the roots of $C$,
+$\Res(F_n,C)=\Res(C,F_n)=b\Res(C,A)$, since $nd$ is even.
+The usual discriminant formula gives
+\[
+           \Disc F_n=(-1)^{M_d} n^n\Res(C,A).
+\]
+
+Take the Sylvester determinant with columns $x^jC,x^jA$
+interleaved for $j=0,\ldots,d-1$, and rows in ascending order.
+It equals $(-1)^{M_d}\Res(C,A)$. Indeed reversing $2d$ rows
+costs $\binom{2d}2$ transpositions, reversing both blocks of
+shifts costs $2\binom d2$, and interleaving costs $\binom d2$.
+Their sum has the parity of $M_d$.
+
+The rescaling below is a finite instance of the $q$-Borel shift
+identity, cf.\ \cite[Lemma 2]{Morita}.
+Set $v_i=i(2d-1-i)/2$. Multiply row $i$ by $q^{v_i}$ and both
+columns of pair $j$ by $q^{-v_j}$. The determinant is unchanged
+since $v_i=v_{2d-1-i}$. Now
+\[
+             v_{j+k}-v_j=(d-1-j)k-\binom k2 .
+\]
+The coefficient $q^{\binom k2}$ in $A$ therefore leaves a factor
+$q^{(d-1-j)k}$, and the extra $q^k$ in $C$ gives $q^{(d-j)k}$.
+The transformed columns are precisely \eqref{eq:D} with
+$t_j=q^{d-j}$, as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+We have $P_d=q^{-2K_d} R_d$. To check that no negative power
+occurs, note that the entry in row $i$ and column $(j,h)$ of
+$\cD_d$, $h=0,1$, when nonzero, has exponent
+\[
+                        (d-j-h)(i-j).
+\]
+In the sum over a permutation of the rows, the part containing
+$-j$ is fixed. The weights $d-j-h$ decrease weakly in column
+order. By rearrangement the minimum is achieved by taking
+$i=2j+h$, an allowed position in every column. The resulting
+total is
+\[
+           2\sum_{j=1}^{d-1}j(d-j)=2K_d .
+\]
+Division by $(1-q)^{M_d}$ does not decrease the order at $0$.
+Theorem~\ref{th:even} gives $P_d\in\NN[q]$ and
+Lemma~\ref{lem:sides} gives \eqref{eq:lower} since
+$K_d-K_{d-1}=\binom d2$.
+
+For $q\to+\infty$,
+\[
+        F_n(q^{-d/2}x,q)
+           =\sum_{k=0}^n\binom nk q^{-k(n-k)/2}x^k
+           \longrightarrow 1+x^n.
+\]
+The discriminant on the left is $q^{-dM_d}\Disc F_n$, and
+that on the right is $(-1)^{M_d}n^n$. Thus $P_d$ is monic
+of degree $dM_d-M_d-2K_d=K_d$.
+
+For $d=1,2,3$ use the explicit polynomials in Section~1.
+The next case is
+\[
+    P_4=(q+2)^3(q^2+2q+5)^2(q^3+5q+10).
+\]
+These expressions follow by expanding \eqref{eq:D}, and all
+coefficients up to their degrees are positive. For $d\ge5$,
+$K_{d-1}=\binom d3\ge\binom d2$. If $P_{d-1}$ has full support,
+the two intervals of exponents on the right of \eqref{eq:lower}
+therefore overlap and cover $0,\ldots,K_d$. Induction proves
+strict positivity.
+\end{proof}
+
+\section{Counting coefficients and filling the support}\label{sec:array}
+
+We now determine the entire support for arbitrary ordered pairs.
+The argument gives a second proof of strict positivity in
+Theorem~\ref{th:main}, with no checks at small degrees.
+
+\begin{theorem}\label{th:support}
+Let $H$ be the normalized determinant of Theorem~\ref{th:even},
+with column parameters $(q^{m_i},q^{p_i})$. If $m_i=p_i$ for
+some $i$ then $H=0$. Otherwise $H$ is monic and its support
+consists of every integer between
+\[
+       L=\sum_{i=0}^{d-1}\big(i m_i+(i+1)p_i\big)
+       \quad\text{and}\quad U=d\sum_{i=0}^{d-1}m_i-M_d .
+\]
+Write $B_i=\binom di$. Its coefficient at $L$ is
+\[
+  \left(\prod_{i=1}^{d-1} B_i^2\right)
+    \prod_{\substack{1\le i< d\\p_{i-1}=m_i}}
+         \left(1-\frac{B_{i-1}B_{i+1}}{B_i^2}\right) .
+\]
+\end{theorem}
+
+\begin{proof}
+The case of equal columns is immediate. Assume $m_i>p_i$ for
+all $i$.
+
+\emph{Extremal permutations.}
+In the unnormalized determinant the exponents are the products of
+the column weights $m_0,p_0,\ldots,m_{d-1},p_{d-1}$ and the row
+indices, up to a fixed subtraction in each column.
+Rearrangement gives the minimum $L$ at the diagonal.
+Every other minimizer permutes rows assigned to columns of equal
+weight. Ties occur only at disjoint pairs of columns $2i-1,2i$,
+where numbering starts at zero. The sum over the two assignments
+at such a pair replaces the diagonal contribution $B_i^2$ by
+$B_i^2-B_{i-1}B_{i+1}>0$. This proves the lower endpoint formula
+since $(1-q)^{M_d}$ has constant term one.
+
+For the maximum, the permutation assigning rows
+\[
+                     d,0,d+1,1,\ldots,2d-1,d-1
+\]
+simultaneously maximizes the sums of row indices in every prefix
+of columns. Indeed the first $2k$ or $2k+1$ columns must use all
+rows $0,\ldots,k-1$, as later columns vanish there. The other
+$k$ or $k+1$ rows in that prefix are bounded above by $d+k-1$
+or $d+k$, respectively. Our assignment uses the largest available
+rows subject to these bounds. By summation by parts, every
+maximizer must attain the prefix maximum at each odd length
+because $m_i>p_i$. These odd prefixes force the assignment
+uniquely. The first row used is $d$ and the next two rows added
+at each step are $k$ and $d+k+1$ for $k=0,\ldots,d-2$.
+Column $2k+1$ cannot take row $d+k+1$.
+The permutation has $M_d$ inversions and the binomial factors
+are all one. Hence the top term before division is
+$(-1)^{M_d}q^{d\sum m_i}$, proving the assertion at $U$.
+
+\emph{Arrays.}
+For $1\le r\le d$, use a row of integers $s_{r,i}$, $0\le i<r$.
+Set $a_{d,i}=dm_i$ for $0\le i<d$ and
+$a_{r-1,i}=u_r(s_{r,i})$ for $0\le i<r$. The constraints are
+\begin{align}
+    dp_i &\le s_{d,i}<dm_i, \label{eq:arrtop}\\
+    a_{r,i+1} &\le s_{r,i}<a_{r,i} \qquad (1\le r<d).
+      \label{eq:arrrest}
+\end{align}
+For each complete array set
+\begin{align}
+  w_{d,i} &= \lfloor s_{d,i}/d\rfloor, \notag\\
+  w_{r,i} &= \max\{\lfloor s_{r,i}/r\rfloor,
+                   a_{r+1,i+1}-1-s_{r,i}\} \qquad (1\le r<d),\notag\\
+  W &= \sum_{r=1}^{d-1} a_{r,r}
+            +\sum_{r=1}^d\sum_{i=0}^{r-1}w_{r,i}.\label{eq:stat}
+\end{align}
+Then $H=\sum q^W$ over the complete arrays.
+Indeed \eqref{eq:start} gives the top row. After that the
+parameter $b_i$ at stage $r$ is $a_{r+1,i+1}$, the corner
+factor is $q^{a_{r,r}}$ and the weight in \eqref{eq:local} is
+$w_{r,i}$. The maximum formula follows since
+$b-1-s>\lfloor s/r\rfloor$ exactly when $s<c_{r+1}(b)$.
+Thus every summand is counted once, including distinct choices
+that happen to yield the same next row.
+
+\emph{Connectivity.}
+Any two arrays can be joined by changing one entry by one at
+each step, keeping all constraints. To see this, increase the
+first array to the coordinatewise maximum of the two and do the
+same with the second. Process sites $(r,i)$ in decreasing order
+of $r-2i$, breaking ties arbitrarily. Each constraint between
+sites is of the form
+\[
+      s_{r,i}<u_{r+1}(s_{r+1,i})\quad\text{or}\quad
+      u_{r+1}(s_{r+1,i+1})\le s_{r,i}.
+\]
+In both inequalities the site on the right comes first.
+Since $u_{r+1}$ is nondecreasing, increasing the right side
+preserves the constraint. When the left site is processed, the
+right site already accommodates the larger of the two possible
+values. The top intervals also allow all intermediate integers.
+
+\emph{Unit changes.}
+When $s_{r,i}$ increases by one, $w_{r,i}$ changes by at most one
+in either direction. The only other possible contribution comes
+from $a_{r-1,i}$. This index occurs in at most one place in
+\eqref{eq:stat}, either as a corner or in $w_{r-2,i-1}$.
+That contribution increases by zero or one. If $w_{r,i}$ increases,
+then $\lfloor s_{r,i}/r\rfloor$ has increased, so $u_r(s_{r,i})$
+has stayed fixed. Thus $|\Delta W|\le1$.
+A path between arrays attaining $L$ and $U$ visits every
+intermediate weight. This proves the theorem.
+\end{proof}
+
+\begin{corollary}
+For $m_i=d-i$, $p_i=d-i-1$, the coefficient of $q^j$ in $P_d$
+counts the arrays of weight $2K_d+j$. The total number of arrays
+is $\prod_{k=1}^d k^k$. Hence to count the coefficients of $J_n$
+it suffices to equip each array with an arbitrary map from an
+$n$-element set to itself.
+\end{corollary}
+\begin{proof}
+Here $H=R_d=q^{2K_d}P_d$. The coefficient claim follows from
+the expansion above and the last assertion uses $J_n=n^nP_d$.
+
+For completeness we verify the value at $1$ recorded in
+\cite[slide 33]{Sokal}. Write $q=e^{-h^2}$ and take $h\downarrow0$.
+Coefficientwise,
+\[
+ h^{-n}F_n(-1+hx,e^{-h^2})\longrightarrow
+ H_n(x)=\sum_{2j\le n}\frac{n!(-1)^j x^{n-2j}}{2^j j!(n-2j)!}.
+\]
+Indeed the term of order $h^{2j+l}x^l$ obtained by multiplying
+the series of $e^{-h^2 k(k-1)/2}$ and $(1-hx)^k$ has coefficient
+a polynomial in $k$ of degree $2j+l$ with leading coefficient
+$(-1)^{j+l}/(2^j j!l!)$. The alternating binomial sum annihilates
+degrees below $n$ and sends $k^n$ to $(-1)^n n!$.
+The discriminant on the left is $h^{-2M_d}\Disc_x F_n$.
+Now $H_n'=nH_{n-1}$ and
+$H_n=xH_{n-1}-(n-1)H_{n-2}$. Taking resultants successively at
+the roots of $H_{n-1},H_{n-2},\ldots$ gives
+$\Disc H_n=\prod_{k=1}^n k^k$. Since $(1-q)/h^2\to1$, this
+is $J_n(1)$. Division by $n^n$ finishes the count.
+\end{proof}
+
+The strict log-concavity conjecture and the Hankel questions go
+beyond the positive array expansion proved here.
+
+\paragraph{Status.}
+This AI-assisted research draft has not undergone external
+peer review. Theorem~\ref{th:main}, including the
+identification with the discriminant, and the nonnegativity theorem
+for ordered pairs have also been proved in Lean. The proof by arrays
+in Section~\ref{sec:array} is a separate written argument.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{Morita} T. Morita,
+\href{https://doi.org/10.3842/SIGMA.2011.115}
+{A connection formula of the Hahn--Exton $q$-Bessel function},
+\emph{SIGMA} \textbf{7} (2011), 115.
+\bibitem{Sokal} A. D. Sokal,
+\href{https://semflajolet.math.cnrs.fr/wp-content/uploads/2022/03/Sokal-slides-IHP.pdf}
+{Coefficientwise total positivity (via continued fractions)
+for some Hankel matrices of combinatorial polynomials},
+S\'eminaire de combinatoire Philippe Flajolet, 5 June 2014,
+slides 32--34.
+\end{thebibliography}
+\end{document}
